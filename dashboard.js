@@ -5,7 +5,7 @@ let db;
 let cars = [];
 let editIndex = null;
 
-const request = indexedDB.open("AtikDB", 1);
+const request = indexedDB.open("AtikDB", 2);
 
 request.onupgradeneeded = function (e) {
     db = e.target.result;
