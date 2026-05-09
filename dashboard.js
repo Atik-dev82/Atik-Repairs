@@ -5,10 +5,12 @@ let db;
 let cars = [];
 let editIndex = null;
 
+// BUMP VERSION TO 2
 const request = indexedDB.open("AtikDB", 2);
 
 request.onupgradeneeded = function (e) {
     db = e.target.result;
+
     if (!db.objectStoreNames.contains("cars")) {
         db.createObjectStore("cars", { keyPath: "id", autoIncrement: true });
     }
@@ -18,6 +20,7 @@ request.onsuccess = function (e) {
     db = e.target.result;
     loadCars();
 };
+
 
 /* ---------- DB helpers ---------- */
 function saveCar(car) {
