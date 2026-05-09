@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ATIK Smart Body Car Repairs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">ATIK</div>
+
+    <div class="hamburger">☰</div>
+
+    <div class="nav-links">
+        <a href="#bodywork">Bodywork</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a href="login.html" class="btn">Technician Login</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-box">
+    <h1>ATIK</h1>
+    <h2>Smart Body Car Repairs</h2>
+    <p>Selling and Working on Cars since 2023</p>
+
+    <div class="hero-buttons">
+      <a href="market/market.html" class="btn">Our Car Market</a>
+      <a href="#contact" class="btn">Inquire Now</a>
+      <a href="#gallery" class="btn">Find Out More</a>
+    </div>
+  </div>
+</section>
+<!-- BODYWORK (SMALL RED CARDS) -->
+<section id="bodywork" class="why">
+    <h2>Bodywork</h2>
+
+    <div class="why-cards">
+        <div class="card">
+            <img src="images/bodywork1.jpg">
+            <p>
+                We specialise in smart body repairs, restoring your vehicle’s exterior with precision and care.
+                From dents to scratches, we bring your car back to life.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="images/bodywork2.jpg">
+            <p>
+                Using high‑quality materials and expert craftsmanship, we ensure a flawless finish every time.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- BUY & SELL (SMALL RED CARDS) -->
+<section id="buy-sell" class="why">
+    <h2>Buy & Sell</h2>
+
+    <div class="why-cards">
+        <div class="card">
+            <img src="images/buysell1.jpg">
+            <p>
+                We help clients buy and sell cars with confidence. Fair pricing, honest valuations, and smooth transactions.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="images/buysell2.jpg">
+            <p>
+                Whether you're upgrading or selling, ATIK ensures a seamless and transparent experience.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why">
+    <h2>Why Choose Us</h2>
+
+    <div class="why-cards">
+        <div class="card">
+            <img src="images/why1.jpg">
+            <h3>Professional Repairs</h3>
+            <p>Skilled technicians delivering high‑quality finishes on every job.</p>
+        </div>
+
+        <div class="card">
+            <img src="images/why2.jpg">
+            <h3>Trusted Service</h3>
+            <p>Reputation built on reliability, honesty, and consistent results.</p>
+        </div>
+
+        <div class="card">
+            <img src="images/why3.jpg">
+            <h3>Affordable Prices</h3>
+            <p>Competitive pricing without compromising on quality.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <h2>Gallery & Reviews</h2>
+
+    <div class="film-wrapper">
+        <div class="photo-strip">
+            <img src="images/gallery1.jpg">
+            <img src="images/gallery2.jpg">
+            <img src="images/gallery3.jpg">
+            <img src="images/gallery4.jpg">
+            <img src="images/gallery5.jpg">
+            <img src="images/gallery6.jpg">
+        </div>
+    </div>
+
+    <button class="btn">View More</button>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="why">
+    <h2>What Clients Say</h2>
+
+    <div class="why-cards">
+        <div class="card">
+            <p>“I’m extremely happy with the bodywork done on my car. The team at ATIK did a fantastic job.”</p>
+            <p><strong>— Ahmed B.</strong></p>
+        </div>
+
+        <div class="card">
+            <p>“The level of professionalism and quality was amazing. Highly recommended.”</p>
+            <p><strong>— Farooq M.</strong></p>
+        </div>
+    </div>
+</section>
+
+<!-- BEFORE & AFTER -->
+<section id="before-after" class="why">
+    <h2>Before & After</h2>
+
+    <div class="why-cards">
+        <div class="card">
+            <h3>Before</h3>
+            <div class="before-box"></div>
+        </div>
+
+        <div class="card">
+            <h3>After</h3>
+            <div class="after-box"></div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact</h2>
+
+    <div class="contact-wrapper">
+        <div class="contact-details">
+            <p><strong>Phone:</strong> 07XXX XXXXXX</p>
+            <p><strong>Email:</strong> info@atikbodywork.co.uk</p>
+            <p><strong>Location:</strong> Essex, United Kingdom</p>
+            <p>Get in touch for quotes, bookings, or any questions about bodywork and car sales.</p>
+        </div>
+
+        <form id="quoteForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="text" placeholder="Car Model" required>
+            <textarea placeholder="Describe the issue" required></textarea>
+            <button type="submit" class="btn">Submit</button>
+        </form>
+    </div>
+</section>
+<!-- FOOTER -->
+<footer>
+    <p>© 2024 ATIK Smart Body Car Repairs Ltd</p>
+</footer>
+
+<!-- SCRIPTS (ALL OLD FEATURES RESTORED) -->
+<script>
+// Hamburger menu
+document.querySelector(".hamburger").onclick = () =>
+    document.querySelector(".nav-links").classList.toggle("active");
+
+// Fade-in sections
+document.addEventListener("scroll", () => {
+    document.querySelectorAll("section").forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) sec.classList.add("visible");
+    });
+});
+
+// Auto-scroll gallery
+const film = document.querySelector(".film-wrapper");
+if (film) {
+    setInterval(() => {
+        film.scrollLeft += 1;
+        if (film.scrollLeft >= film.scrollWidth - film.clientWidth) film.scrollLeft = 0;
+    }, 30);
+}
+
+// Lightbox
+document.querySelectorAll(".photo-strip img").forEach(img => {
+    img.onclick = () => {
+        const overlay = document.createElement("div");
+        overlay.className = "lightbox";
+        overlay.innerHTML = `<img src="${img.src}"><span>×</span>`;
+        document.body.appendChild(overlay);
+        overlay.querySelector("span").onclick = () => overlay.remove();
+    };
+});
+
+// Quote form popup
+document.getElementById("quoteForm").addEventListener("submit", e => {
+    e.preventDefault();
+    alert("Your request has been sent!");
+    e.target.reset();
+});
+</script>
+
+</body>
+</html>

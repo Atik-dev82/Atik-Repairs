@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Technician Dashboard - Atik</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+
+<nav class="nav">
+    <div class="logo">ATIK</div>
+    <div class="nav-links">
+        <span class="nav-user">Logged in as: technician</span>
+        <a href="market/market.html" class="nav-btn">View Market</a>
+        <button class="nav-btn" onclick="logout()">Logout</button>
+    </div>
+</nav>
+
+<main class="dashboard">
+    <h1>Technician Dashboard</h1>
+    <!-- ADD CAR FORM -->
+    <section>
+  <h2>Add a Car</h2>
+  <form id="addCarForm" class="add-car-form">
+    <input type="text" id="carName" placeholder="Car Name" required>
+    <input type="text" id="carPrice" placeholder="Price (£)" required>
+    <input type="text" id="carYear" placeholder="Year" required>
+    <input type="text" id="carMiles" placeholder="Mileage" required>
+    <textarea id="carDesc" placeholder="Description" required></textarea>
+
+<label>Car Images (unlimited):</label>
+<input type="file" id="carImages" accept="image/*" multiple>
+
+    <button type="submit" class="btn">Add Car</button>
+  </form>
+</section>
+<section>
+  <h2>Customer Enquiries</h2>
+  <div id="enquiryList" class="dash-grid"></div>
+</section>
+
+
+    <!-- EXPORT / IMPORT -->
+    <section class="dash-actions">
+        <button id="exportBtn" class="btn">Export Cars</button>
+        <label class="import-label">
+            Import Cars
+            <input type="file" id="importFile" accept=".json" hidden>
+        </label>
+    </section>
+
+    <!-- CAR LIST -->
+    <section>
+        <h2>Current Cars</h2>
+        <div id="carList" class="dash-grid"></div>
+    </section>
+</main>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Edit Car</h2>
+        <form id="editCarForm">
+            <input type="text" id="editName" required>
+            <input type="text" id="editPrice" required>
+            <input type="text" id="editYear" required>
+            <input type="text" id="editMiles" required>
+            <textarea id="editDesc" required></textarea>
+
+            <button type="submit" class="btn">Save Changes</button>
+            <button type="button" class="btn secondary" id="closeEdit">Cancel</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    if (!localStorage.getItem('atikLoggedIn')) {
+        window.location.href = 'login.html';
+    }
+    function logout() {
+        localStorage.removeItem('atikLoggedIn');
+        window.location.href = 'login.html';
+    }
+</script>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

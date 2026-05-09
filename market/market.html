@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Atik Car Market</title>
+    <link rel="stylesheet" href="market.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>ATIK CAR MARKET</h1>
+    <p>Browse available cars</p>
+    <a href="../index.html" class="back-btn">← Back to Main Site</a>
+</header>
+
+<section class="filters">
+    <input type="text" id="searchText" placeholder="Search by name...">
+    <input type="number" id="minPrice" placeholder="Min £">
+    <input type="number" id="maxPrice" placeholder="Max £">
+    <input type="number" id="minYear" placeholder="Min year">
+    <input type="number" id="maxYear" placeholder="Max year">
+    <button id="clearFilters" class="btn secondary">Clear</button>
+</section>
+
+<section id="marketCars" class="cars"></section>
+
+<script src="market.js"></script>
+</body>
+</html>
