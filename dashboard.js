@@ -114,11 +114,14 @@ document.getElementById("addCarForm").addEventListener("submit", async function 
 });
 
 /* ---------- Delete car ---------- */
-function deleteCar(index) {
-    if (!confirm("Are you sure you want to delete this car?")) return;
-    const id = cars[index].id;
-    deleteCarFromDB(id);
+function deleteCarFromDB(id) {
+    const tx = db.transaction("cars", "readwrite");
+    const store = tx.objectStore("cars");
+    const req = store.delete(id);
+
+    req.onsuccess = () => loadCars();
 }
+
 
 /* ---------- Edit car ---------- */
 function startEdit(index) {
@@ -150,10 +153,13 @@ document.getElementById("editCarForm").addEventListener("submit", function (e) {
         images: old.images
     };
 
-    updateCar(updatedCar);
-    document.getElementById("editModal").classList.add("hidden");
-    editIndex = null;
-});
+   function updateCar(car) {
+    const tx = db.transaction("cars", "readwrite");
+    const store = tx.objectStore("cars");
+    const req = store.put(car);
+
+    req.onsuccess = () => loadCars();
+
 
 document.getElementById("closeEdit").addEventListener("click", () => {
     document.getElementById("editModal").classList.add("hidden");
