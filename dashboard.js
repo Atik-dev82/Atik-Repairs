@@ -37,36 +37,34 @@ request.onerror = function (e) {
 };
 
 
-/* ---------- DB helpers ---------- */
+//* ---------- DB helpers ---------- */
 function saveCar(car) {
     const tx = db.transaction("cars", "readwrite");
     const store = tx.objectStore("cars");
-    store.add(car);
-    tx.oncomplete = loadCars;
+    const req = store.add(car);
+
+    req.onsuccess = () => {
+        loadCars();
+    };
 }
 
 function updateCar(car) {
     const tx = db.transaction("cars", "readwrite");
     const store = tx.objectStore("cars");
-    store.put(car);
-    tx.oncomplete = loadCars;
+    const req = store.put(car);
+
+    req.onsuccess = () => {
+        loadCars();
+    };
 }
 
 function deleteCarFromDB(id) {
     const tx = db.transaction("cars", "readwrite");
     const store = tx.objectStore("cars");
-    store.delete(id);
-    tx.oncomplete = loadCars;
-}
-
-function loadCars() {
-    const tx = db.transaction("cars", "readonly");
-    const store = tx.objectStore("cars");
-    const req = store.getAll();
+    const req = store.delete(id);
 
     req.onsuccess = () => {
-        cars = req.result;
-        renderCars();
+        loadCars();
     };
 }
 
