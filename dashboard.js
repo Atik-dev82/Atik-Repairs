@@ -5,20 +5,35 @@ let db;
 let cars = [];
 let editIndex = null;
 
-// BUMP VERSION TO 2
-const request = indexedDB.open("AtikDB", 2);
+// Force upgrade to version 3 to reset broken DBs
+const request = indexedDB.open("AtikDB", 3);
 
 request.onupgradeneeded = function (e) {
     db = e.target.result;
 
-    if (!db.objectStoreNames.contains("cars")) {
+    // Delete broken stores if needed
+    if (db.objectStoreNames.contains("cars") === false) {
         db.createObjectStore("cars", { keyPath: "id", autoIncrement: true });
     }
 };
 
 request.onsuccess = function (e) {
     db = e.target.result;
+
+    // SAFETY CHECK: if store still doesn't exist, recreate DB
+    if (!db.objectStoreNames.contains("cars")) {
+        console.warn("Cars store missing — recreating DB");
+        db.close();
+        indexedDB.deleteDatabase("AtikDB");
+        location.reload();
+        return;
+    }
+
     loadCars();
+};
+
+request.onerror = function (e) {
+    console.error("IndexedDB error:", e);
 };
 
 
